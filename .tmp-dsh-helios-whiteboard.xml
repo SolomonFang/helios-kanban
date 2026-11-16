@@ -1,0 +1,345 @@
+<whiteboard type="svg"><svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900" font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif">
+  <rect x="0" y="0" width="1400" height="900" rx="28" fill="#F6F8FC"/>
+  <circle cx="1318" cy="52" r="88" fill="#EAF0FF"/>
+  <circle cx="1350" cy="92" r="42" fill="#E2F7F2"/>
+  <path d="M0 94 H1400" stroke="#E3E9F2" stroke-width="1"/>
+
+  <g>
+    <rect x="44" y="30" width="8" height="38" rx="4" fill="#4F6BED"/>
+    <text x="68" y="55" font-size="27" font-weight="700" fill="#17233C">DSH 管理面 × Helios 执行面</text>
+    <text x="68" y="81" font-size="14" fill="#68758C">按 open_id 建立端到端隔离的开发单元，控制状态与代码证据各自归属</text>
+    <rect x="1120" y="35" width="236" height="34" rx="17" fill="#17233C"/>
+    <circle cx="1142" cy="52" r="5" fill="#74E0C5"/>
+    <text x="1156" y="57" font-size="13" font-weight="600" fill="#FFFFFF">控制面与执行面同边界</text>
+  </g>
+
+  <text x="44" y="120" font-size="12" font-weight="700" fill="#8994A8" letter-spacing="2">入口 CHANNELS</text>
+  <text x="252" y="120" font-size="12" font-weight="700" fill="#8994A8" letter-spacing="2">轻量路由</text>
+  <text x="432" y="120" font-size="12" font-weight="700" fill="#8994A8" letter-spacing="2">用户隔离执行域</text>
+
+  <!-- Entry to adapter -->
+  <g fill="none" stroke="#A9B5C8" stroke-width="2">
+    <polyline points="220,155 238,155 252,155"/>
+    <polyline points="220,207 238,207 252,207"/>
+    <polyline points="220,259 238,259 252,259"/>
+    <polyline points="220,311 238,311 252,311"/>
+  </g>
+  <g fill="#A9B5C8">
+    <polygon points="252,155 244,150 244,160"/>
+    <polygon points="252,207 244,202 244,212"/>
+    <polygon points="252,259 244,254 244,264"/>
+    <polygon points="252,311 244,306 244,316"/>
+  </g>
+
+  <!-- Entry cards -->
+  <g>
+    <rect x="44" y="134" width="176" height="42" rx="13" fill="#FFFFFF" stroke="#DEE5F0"/>
+    <circle cx="66" cy="155" r="12" fill="#EAF0FF"/>
+    <path d="M59 150 H73 V158 H66 L61 162 V158 H59 Z" fill="none" stroke="#4F6BED" stroke-width="1.6" stroke-linejoin="round"/>
+    <text x="88" y="161" font-size="14" font-weight="600" fill="#2A3750">飞书私聊</text>
+
+    <rect x="44" y="186" width="176" height="42" rx="13" fill="#FFFFFF" stroke="#DEE5F0"/>
+    <circle cx="66" cy="207" r="12" fill="#EAF0FF"/>
+    <circle cx="62" cy="204" r="3" fill="none" stroke="#4F6BED" stroke-width="1.5"/>
+    <circle cx="70" cy="204" r="3" fill="none" stroke="#4F6BED" stroke-width="1.5"/>
+    <path d="M56 214 C57 209 67 209 68 214 M65 214 C66 210 75 210 76 214" fill="none" stroke="#4F6BED" stroke-width="1.5" stroke-linecap="round"/>
+    <text x="88" y="213" font-size="14" font-weight="600" fill="#2A3750">飞书群聊</text>
+
+    <rect x="44" y="238" width="176" height="42" rx="13" fill="#FFFFFF" stroke="#DEE5F0"/>
+    <circle cx="66" cy="259" r="12" fill="#EAF0FF"/>
+    <path d="M59 253 H73 M59 258 H70 M59 263 H67" fill="none" stroke="#4F6BED" stroke-width="1.7" stroke-linecap="round"/>
+    <path d="M72 262 L75 265 L70 266 Z" fill="#4F6BED"/>
+    <text x="88" y="265" font-size="14" font-weight="600" fill="#2A3750">飞书话题</text>
+
+    <rect x="44" y="290" width="176" height="42" rx="13" fill="#FFFFFF" stroke="#DEE5F0"/>
+    <circle cx="66" cy="311" r="12" fill="#EAF0FF"/>
+    <circle cx="66" cy="311" r="7" fill="none" stroke="#4F6BED" stroke-width="1.5"/>
+    <path d="M59 311 H73 M66 304 C63 308 63 314 66 318 M66 304 C69 308 69 314 66 318" fill="none" stroke="#4F6BED" stroke-width="1.3"/>
+    <text x="88" y="317" font-size="14" font-weight="600" fill="#2A3750">Web 对话</text>
+  </g>
+
+  <!-- Thin adapter -->
+  <g>
+    <rect x="252" y="134" width="148" height="198" rx="20" fill="#FFF8EC" stroke="#E6A43A" stroke-width="1.5"/>
+    <rect x="252" y="134" width="7" height="198" rx="3.5" fill="#E6A43A"/>
+    <circle cx="326" cy="160" r="15" fill="#FFE8BC"/>
+    <path d="M318 160 H334 M326 152 V168 M320 154 L326 160 L320 166 M332 154 L326 160 L332 166" fill="none" stroke="#B77713" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="326" y="193" text-anchor="middle" font-size="16" font-weight="700" fill="#7A4B08">极薄接入层</text>
+    <text x="326" y="219" text-anchor="middle" font-size="13" fill="#765D35">验签 · 事件去重</text>
+    <text x="326" y="241" text-anchor="middle" font-size="13" font-weight="600" fill="#765D35">open_id 路由</text>
+    <line x1="274" y1="256" x2="378" y2="256" stroke="#EDD7AE"/>
+    <text x="326" y="280" text-anchor="middle" font-size="12" fill="#A06516">不做 Agent 编排</text>
+    <rect x="278" y="293" width="96" height="25" rx="12.5" fill="#FDE8E7"/>
+    <text x="326" y="310" text-anchor="middle" font-size="12" font-weight="700" fill="#B74B45">不是 Hermes</text>
+  </g>
+
+  <!-- open_id routing -->
+  <g fill="none" stroke="#77859D" stroke-width="2.2">
+    <polyline points="400,236 426,236 426,250 456,250"/>
+    <polyline points="426,236 426,554 456,554"/>
+  </g>
+  <circle cx="426" cy="236" r="4" fill="#77859D"/>
+  <g fill="#77859D">
+    <polygon points="456,250 447,245 447,255"/>
+    <polygon points="456,554 447,549 447,559"/>
+  </g>
+  <rect x="402" y="202" width="70" height="23" rx="11.5" fill="#EDF1F7"/>
+  <text x="437" y="218" text-anchor="middle" font-size="11" font-weight="600" fill="#60708A">open_id</text>
+
+  <!-- State ownership connectors, behind units -->
+  <g fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="456,248 418,248 418,795 374,795" stroke="#4F6BED" stroke-dasharray="5 5"/>
+    <polyline points="456,552 410,552 410,807 374,807" stroke="#0E9F8A" stroke-dasharray="5 5"/>
+    <polyline points="500,370 500,390 402,390 402,822 412,822" stroke="#4F6BED"/>
+    <polyline points="500,674 500,694 394,694 394,834 412,834" stroke="#0E9F8A"/>
+    <polyline points="1332,250 1374,250 1374,804 1356,804" stroke="#4F6BED"/>
+    <polyline points="1332,554 1382,554 1382,828 1356,828" stroke="#0E9F8A"/>
+  </g>
+  <g>
+    <polygon points="374,795 383,790 383,800" fill="#4F6BED"/>
+    <polygon points="374,807 383,802 383,812" fill="#0E9F8A"/>
+    <polygon points="412,822 403,817 403,827" fill="#4F6BED"/>
+    <polygon points="412,834 403,829 403,839" fill="#0E9F8A"/>
+    <polygon points="1356,804 1365,799 1365,809" fill="#4F6BED"/>
+    <polygon points="1356,828 1365,823 1365,833" fill="#0E9F8A"/>
+  </g>
+
+  <!-- User A boundary -->
+  <g>
+    <rect x="432" y="128" width="924" height="278" rx="24" fill="#F2F5FF" fill-opacity="0.76" stroke="#4F6BED" stroke-width="2" stroke-dasharray="10 7"/>
+    <rect x="454" y="145" width="30" height="30" rx="10" fill="#4F6BED"/>
+    <path d="M464 157 V153 C464 147 474 147 474 153 V157 M462 157 H476 V169 H462 Z" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round"/>
+    <circle cx="469" cy="163" r="1.6" fill="#FFFFFF"/>
+    <text x="496" y="166" font-size="19" font-weight="700" fill="#294BBD">用户 A · 独立开发单元</text>
+    <rect x="1082" y="145" width="250" height="28" rx="14" fill="#E2E9FF"/>
+    <text x="1207" y="164" text-anchor="middle" font-size="12" font-weight="600" fill="#3658C8">endpoint A · volume A · session A</text>
+  </g>
+
+  <!-- User A card shadows -->
+  <g fill="#DDE5F8">
+    <rect x="456" y="198" width="176" height="112" rx="17"/>
+    <rect x="674" y="198" width="110" height="112" rx="17"/>
+    <rect x="826" y="198" width="204" height="112" rx="17"/>
+    <rect x="1072" y="198" width="116" height="112" rx="17"/>
+    <rect x="1230" y="198" width="102" height="112" rx="17"/>
+  </g>
+  <!-- User A cards -->
+  <g>
+    <rect x="456" y="194" width="176" height="112" rx="17" fill="#FFFFFF" stroke="#B7C5F5"/>
+    <rect x="456" y="194" width="6" height="112" rx="3" fill="#4F6BED"/>
+    <circle cx="482" cy="220" r="13" fill="#EAF0FF"/>
+    <path d="M477 214 H487 V226 H477 Z M480 211 V215 M484 211 V215 M480 219 H484" fill="none" stroke="#4F6BED" stroke-width="1.5" stroke-linecap="round"/>
+    <text x="504" y="225" font-size="16" font-weight="700" fill="#243657">DSH Manager</text>
+    <text x="476" y="251" font-size="12" fill="#56647C">需求 · 角色 · L2/L3 门禁</text>
+    <text x="476" y="273" font-size="12" fill="#56647C">通知与生命周期管理</text>
+    <rect x="476" y="284" width="76" height="15" rx="7.5" fill="#EAF0FF"/>
+    <text x="514" y="295" text-anchor="middle" font-size="9.5" font-weight="600" fill="#4F6BED">DSH 管理面</text>
+
+    <rect x="674" y="194" width="110" height="112" rx="17" fill="#FFFFFF" stroke="#B7C5F5"/>
+    <circle cx="729" cy="220" r="14" fill="#EAF0FF"/>
+    <path d="M721 214 H737 V226 H721 Z M725 218 H733 M725 222 H733" fill="none" stroke="#4F6BED" stroke-width="1.5"/>
+    <text x="729" y="253" text-anchor="middle" font-size="15" font-weight="700" fill="#243657">本地 MCP</text>
+    <text x="729" y="276" text-anchor="middle" font-size="11" fill="#69778E">用户内工具调用</text>
+    <text x="729" y="293" text-anchor="middle" font-size="10" fill="#8994A8">本机 endpoint</text>
+
+    <rect x="826" y="194" width="204" height="112" rx="17" fill="#FFFFFF" stroke="#B7C5F5"/>
+    <circle cx="852" cy="220" r="14" fill="#EAF0FF"/>
+    <path d="M845 215 H859 M845 220 H859 M845 225 H853" fill="none" stroke="#4F6BED" stroke-width="2" stroke-linecap="round"/>
+    <text x="875" y="225" font-size="16" font-weight="700" fill="#243657">Helios Kanban</text>
+    <text x="846" y="252" font-size="11.5" fill="#56647C">task · workspace · session</text>
+    <text x="846" y="273" font-size="11.5" fill="#56647C">approval · diff</text>
+    <rect x="846" y="284" width="78" height="15" rx="7.5" fill="#EAF0FF"/>
+    <text x="885" y="295" text-anchor="middle" font-size="9.5" font-weight="600" fill="#4F6BED">Helios 执行面</text>
+
+    <rect x="1072" y="194" width="116" height="112" rx="17" fill="#FFFFFF" stroke="#B7C5F5"/>
+    <circle cx="1130" cy="220" r="14" fill="#EAF0FF"/>
+    <path d="M1126 214 L1120 220 L1126 226 M1134 214 L1140 220 L1134 226" fill="none" stroke="#4F6BED" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="1130" y="253" text-anchor="middle" font-size="14" font-weight="700" fill="#243657">Coding Worker</text>
+    <text x="1130" y="277" text-anchor="middle" font-size="12" font-weight="600" fill="#4F6BED">OpenCode / DSH</text>
+    <text x="1130" y="294" text-anchor="middle" font-size="10" fill="#8994A8">隔离执行凭据</text>
+
+    <rect x="1230" y="194" width="102" height="112" rx="17" fill="#FFFFFF" stroke="#B7C5F5"/>
+    <circle cx="1281" cy="220" r="14" fill="#EAF0FF"/>
+    <path d="M1275 212 V228 M1275 216 H1285 L1288 219 V228 M1275 212 L1271 216 L1275 220" fill="none" stroke="#4F6BED" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="1281" y="251" text-anchor="middle" font-size="12" font-weight="700" fill="#243657">仓库 worktree</text>
+    <text x="1281" y="275" text-anchor="middle" font-size="11.5" fill="#56647C">代码证据</text>
+    <text x="1281" y="293" text-anchor="middle" font-size="10" fill="#8994A8">commit · diff</text>
+  </g>
+
+  <!-- User A flow arrows -->
+  <g fill="none" stroke="#4F6BED" stroke-width="2.3" stroke-linecap="round">
+    <polyline points="632,250 653,250 674,250"/>
+    <polyline points="784,250 805,250 826,250"/>
+    <polyline points="1030,250 1051,250 1072,250"/>
+    <polyline points="1188,250 1209,250 1230,250"/>
+  </g>
+  <g fill="#4F6BED">
+    <polygon points="674,250 665,244 665,256"/>
+    <polygon points="826,250 817,244 817,256"/>
+    <polygon points="1072,250 1063,244 1063,256"/>
+    <polygon points="1230,250 1221,244 1221,256"/>
+  </g>
+
+  <!-- User A plugins -->
+  <g>
+    <text x="456" y="330" font-size="11" font-weight="600" fill="#6D7B93">DSH Manager 插件</text>
+    <rect x="456" y="338" width="42" height="32" rx="10" fill="#E3EAFF" stroke="#B7C5F5"/>
+    <text x="477" y="358" text-anchor="middle" font-size="10.5" font-weight="600" fill="#3658C8">feishu</text>
+    <rect x="504" y="338" width="42" height="32" rx="10" fill="#E3EAFF" stroke="#B7C5F5"/>
+    <text x="525" y="358" text-anchor="middle" font-size="10.5" font-weight="600" fill="#3658C8">policy</text>
+    <rect x="552" y="338" width="48" height="32" rx="10" fill="#E3EAFF" stroke="#B7C5F5"/>
+    <text x="576" y="358" text-anchor="middle" font-size="10.5" font-weight="600" fill="#3658C8">artifact</text>
+    <rect x="606" y="338" width="42" height="32" rx="10" fill="#E3EAFF" stroke="#B7C5F5"/>
+    <text x="627" y="358" text-anchor="middle" font-size="10.5" font-weight="600" fill="#3658C8">audit</text>
+    <path d="M666 354 H714" stroke="#A7B7E8" stroke-width="1.5" stroke-dasharray="3 4"/>
+    <text x="726" y="358" font-size="11" fill="#6D7B93">门禁、文档产物与审计均限定在用户 A</text>
+  </g>
+
+  <!-- User B boundary -->
+  <g>
+    <rect x="432" y="432" width="924" height="278" rx="24" fill="#ECF9F6" fill-opacity="0.82" stroke="#0E9F8A" stroke-width="2" stroke-dasharray="10 7"/>
+    <rect x="454" y="449" width="30" height="30" rx="10" fill="#0E9F8A"/>
+    <path d="M464 461 V457 C464 451 474 451 474 457 V461 M462 461 H476 V473 H462 Z" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round"/>
+    <circle cx="469" cy="467" r="1.6" fill="#FFFFFF"/>
+    <text x="496" y="470" font-size="19" font-weight="700" fill="#087C6B">用户 B · 独立开发单元</text>
+    <rect x="1082" y="449" width="250" height="28" rx="14" fill="#D7F2EB"/>
+    <text x="1207" y="468" text-anchor="middle" font-size="12" font-weight="600" fill="#087C6B">endpoint B · volume B · session B</text>
+  </g>
+
+  <!-- User B card shadows -->
+  <g fill="#D8ECE8">
+    <rect x="456" y="502" width="176" height="112" rx="17"/>
+    <rect x="674" y="502" width="110" height="112" rx="17"/>
+    <rect x="826" y="502" width="204" height="112" rx="17"/>
+    <rect x="1072" y="502" width="116" height="112" rx="17"/>
+    <rect x="1230" y="502" width="102" height="112" rx="17"/>
+  </g>
+  <!-- User B cards -->
+  <g>
+    <rect x="456" y="498" width="176" height="112" rx="17" fill="#FFFFFF" stroke="#9ED8CD"/>
+    <rect x="456" y="498" width="6" height="112" rx="3" fill="#0E9F8A"/>
+    <circle cx="482" cy="524" r="13" fill="#E2F7F2"/>
+    <path d="M477 518 H487 V530 H477 Z M480 515 V519 M484 515 V519 M480 523 H484" fill="none" stroke="#0E9F8A" stroke-width="1.5" stroke-linecap="round"/>
+    <text x="504" y="529" font-size="16" font-weight="700" fill="#243657">DSH Manager</text>
+    <text x="476" y="555" font-size="12" fill="#56647C">需求 · 角色 · L2/L3 门禁</text>
+    <text x="476" y="577" font-size="12" fill="#56647C">通知与生命周期管理</text>
+    <rect x="476" y="588" width="76" height="15" rx="7.5" fill="#E2F7F2"/>
+    <text x="514" y="599" text-anchor="middle" font-size="9.5" font-weight="600" fill="#0E9F8A">DSH 管理面</text>
+
+    <rect x="674" y="498" width="110" height="112" rx="17" fill="#FFFFFF" stroke="#9ED8CD"/>
+    <circle cx="729" cy="524" r="14" fill="#E2F7F2"/>
+    <path d="M721 518 H737 V530 H721 Z M725 522 H733 M725 526 H733" fill="none" stroke="#0E9F8A" stroke-width="1.5"/>
+    <text x="729" y="557" text-anchor="middle" font-size="15" font-weight="700" fill="#243657">本地 MCP</text>
+    <text x="729" y="580" text-anchor="middle" font-size="11" fill="#69778E">用户内工具调用</text>
+    <text x="729" y="597" text-anchor="middle" font-size="10" fill="#8994A8">本机 endpoint</text>
+
+    <rect x="826" y="498" width="204" height="112" rx="17" fill="#FFFFFF" stroke="#9ED8CD"/>
+    <circle cx="852" cy="524" r="14" fill="#E2F7F2"/>
+    <path d="M845 519 H859 M845 524 H859 M845 529 H853" fill="none" stroke="#0E9F8A" stroke-width="2" stroke-linecap="round"/>
+    <text x="875" y="529" font-size="16" font-weight="700" fill="#243657">Helios Kanban</text>
+    <text x="846" y="556" font-size="11.5" fill="#56647C">task · workspace · session</text>
+    <text x="846" y="577" font-size="11.5" fill="#56647C">approval · diff</text>
+    <rect x="846" y="588" width="78" height="15" rx="7.5" fill="#E2F7F2"/>
+    <text x="885" y="599" text-anchor="middle" font-size="9.5" font-weight="600" fill="#0E9F8A">Helios 执行面</text>
+
+    <rect x="1072" y="498" width="116" height="112" rx="17" fill="#FFFFFF" stroke="#9ED8CD"/>
+    <circle cx="1130" cy="524" r="14" fill="#E2F7F2"/>
+    <path d="M1126 518 L1120 524 L1126 530 M1134 518 L1140 524 L1134 530" fill="none" stroke="#0E9F8A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="1130" y="557" text-anchor="middle" font-size="14" font-weight="700" fill="#243657">Coding Worker</text>
+    <text x="1130" y="581" text-anchor="middle" font-size="12" font-weight="600" fill="#0E9F8A">OpenCode / DSH</text>
+    <text x="1130" y="598" text-anchor="middle" font-size="10" fill="#8994A8">隔离执行凭据</text>
+
+    <rect x="1230" y="498" width="102" height="112" rx="17" fill="#FFFFFF" stroke="#9ED8CD"/>
+    <circle cx="1281" cy="524" r="14" fill="#E2F7F2"/>
+    <path d="M1275 516 V532 M1275 520 H1285 L1288 523 V532 M1275 516 L1271 520 L1275 524" fill="none" stroke="#0E9F8A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="1281" y="555" text-anchor="middle" font-size="12" font-weight="700" fill="#243657">仓库 worktree</text>
+    <text x="1281" y="579" text-anchor="middle" font-size="11.5" fill="#56647C">代码证据</text>
+    <text x="1281" y="597" text-anchor="middle" font-size="10" fill="#8994A8">commit · diff</text>
+  </g>
+
+  <!-- User B flow arrows -->
+  <g fill="none" stroke="#0E9F8A" stroke-width="2.3" stroke-linecap="round">
+    <polyline points="632,554 653,554 674,554"/>
+    <polyline points="784,554 805,554 826,554"/>
+    <polyline points="1030,554 1051,554 1072,554"/>
+    <polyline points="1188,554 1209,554 1230,554"/>
+  </g>
+  <g fill="#0E9F8A">
+    <polygon points="674,554 665,548 665,560"/>
+    <polygon points="826,554 817,548 817,560"/>
+    <polygon points="1072,554 1063,548 1063,560"/>
+    <polygon points="1230,554 1221,548 1221,560"/>
+  </g>
+
+  <!-- User B plugins -->
+  <g>
+    <text x="456" y="634" font-size="11" font-weight="600" fill="#6D7B93">DSH Manager 插件</text>
+    <rect x="456" y="642" width="42" height="32" rx="10" fill="#DDF4EE" stroke="#9ED8CD"/>
+    <text x="477" y="662" text-anchor="middle" font-size="10.5" font-weight="600" fill="#087C6B">feishu</text>
+    <rect x="504" y="642" width="42" height="32" rx="10" fill="#DDF4EE" stroke="#9ED8CD"/>
+    <text x="525" y="662" text-anchor="middle" font-size="10.5" font-weight="600" fill="#087C6B">policy</text>
+    <rect x="552" y="642" width="48" height="32" rx="10" fill="#DDF4EE" stroke="#9ED8CD"/>
+    <text x="576" y="662" text-anchor="middle" font-size="10.5" font-weight="600" fill="#087C6B">artifact</text>
+    <rect x="606" y="642" width="42" height="32" rx="10" fill="#DDF4EE" stroke="#9ED8CD"/>
+    <text x="627" y="662" text-anchor="middle" font-size="10.5" font-weight="600" fill="#087C6B">audit</text>
+    <path d="M666 658 H714" stroke="#8FCFC3" stroke-width="1.5" stroke-dasharray="3 4"/>
+    <text x="726" y="662" font-size="11" fill="#6D7B93">门禁、文档产物与审计均限定在用户 B</text>
+  </g>
+
+  <!-- Isolation guarantee -->
+  <g>
+    <rect x="44" y="376" width="330" height="334" rx="24" fill="#17233C"/>
+    <circle cx="316" cy="416" r="52" fill="#21314F"/>
+    <circle cx="82" cy="676" r="74" fill="#1D2B46"/>
+    <text x="70" y="414" font-size="12" font-weight="700" fill="#93A4C3" letter-spacing="2">隔离保证</text>
+    <path d="M114 438 L154 422 L194 438 V472 C194 505 177 527 154 540 C131 527 114 505 114 472 Z" fill="#243857" stroke="#7C91FF" stroke-width="2"/>
+    <rect x="139" y="464" width="30" height="27" rx="5" fill="none" stroke="#FFFFFF" stroke-width="2.2"/>
+    <path d="M144 464 V456 C144 445 164 445 164 456 V464" fill="none" stroke="#FFFFFF" stroke-width="2.2"/>
+    <circle cx="154" cy="476" r="3" fill="#FFFFFF"/>
+    <path d="M151 479 L149 486 H159 L157 479" fill="#FFFFFF"/>
+    <line x1="121" y1="445" x2="187" y2="518" stroke="#FF8D85" stroke-width="5" stroke-linecap="round"/>
+    <text x="70" y="573" font-size="20" font-weight="700" fill="#FFFFFF">跨用户访问：默认拒绝</text>
+    <text x="70" y="604" font-size="14" fill="#C4CEE0">用户 A 不可访问用户 B 的</text>
+    <g font-size="12" font-weight="600">
+      <rect x="70" y="622" width="82" height="30" rx="15" fill="#2A3A59"/>
+      <text x="111" y="642" text-anchor="middle" fill="#B9C8FF">endpoint</text>
+      <rect x="160" y="622" width="72" height="30" rx="15" fill="#2A3A59"/>
+      <text x="196" y="642" text-anchor="middle" fill="#A5E8DB">volume</text>
+      <rect x="240" y="622" width="76" height="30" rx="15" fill="#2A3A59"/>
+      <text x="278" y="642" text-anchor="middle" fill="#D6DEEC">session</text>
+    </g>
+    <line x1="70" y1="670" x2="344" y2="670" stroke="#334562"/>
+    <circle cx="78" cy="690" r="4" fill="#7C91FF"/>
+    <text x="91" y="695" font-size="11.5" fill="#AAB8CF">不同用户，不共享进程、卷与执行会话</text>
+  </g>
+
+  <!-- Bottom state and evidence -->
+  <text x="44" y="750" font-size="12" font-weight="700" fill="#8994A8" letter-spacing="2">状态与证据归属</text>
+  <text x="1356" y="750" text-anchor="end" font-size="11" fill="#8994A8">实线：产物 / 证据　虚线：需求状态与 ID 映射</text>
+
+  <g>
+    <rect x="44" y="770" width="330" height="86" rx="18" fill="#FFFFFF" stroke="#D9E1ED"/>
+    <ellipse cx="82" cy="792" rx="18" ry="7" fill="#EAF0FF" stroke="#4F6BED" stroke-width="1.5"/>
+    <path d="M64 792 V824 C64 835 100 835 100 824 V792 M64 808 C64 819 100 819 100 808" fill="#EAF0FF" stroke="#4F6BED" stroke-width="1.5"/>
+    <text x="118" y="799" font-size="15" font-weight="700" fill="#273650">控制数据库</text>
+    <text x="354" y="798" text-anchor="end" font-size="10" font-weight="600" fill="#4F6BED">A/B DSH Manager</text>
+    <text x="118" y="822" font-size="11.5" fill="#5D6B82">需求状态 · 用户资源 ID 映射</text>
+    <text x="118" y="842" font-size="10.5" fill="#8994A8">open_id ↔ task / workspace ID</text>
+
+    <rect x="412" y="770" width="420" height="86" rx="18" fill="#FFFFFF" stroke="#D9E1ED"/>
+    <path d="M444 786 H470 L482 798 V834 H444 Z" fill="#F0ECFF" stroke="#8065C7" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M470 786 V798 H482 M451 808 H474 M451 817 H474 M451 826 H466" fill="none" stroke="#8065C7" stroke-width="1.5"/>
+    <text x="500" y="799" font-size="15" font-weight="700" fill="#273650">飞书文档</text>
+    <text x="500" y="822" font-size="12" fill="#5D6B82">PRD · 技术设计 · 审查记录</text>
+    <text x="500" y="842" font-size="10.5" fill="#8994A8">来源：用户 A / B 各自 artifact 与 audit 插件</text>
+
+    <rect x="870" y="770" width="486" height="86" rx="18" fill="#FFFFFF" stroke="#D9E1ED"/>
+    <circle cx="906" cy="793" r="6" fill="#E2F7F2" stroke="#0E9F8A" stroke-width="1.5"/>
+    <circle cx="906" cy="831" r="6" fill="#E2F7F2" stroke="#0E9F8A" stroke-width="1.5"/>
+    <circle cx="928" cy="812" r="6" fill="#E2F7F2" stroke="#0E9F8A" stroke-width="1.5"/>
+    <path d="M906 799 V825 M912 809 L922 812 M906 806 L895 795" fill="none" stroke="#0E9F8A" stroke-width="1.7" stroke-linecap="round"/>
+    <text x="950" y="799" font-size="15" font-weight="700" fill="#273650">Git 仓库</text>
+    <text x="950" y="822" font-size="12" fill="#5D6B82">branch · pull request · commit / diff 代码证据</text>
+    <text x="950" y="842" font-size="10.5" fill="#8994A8">来源：用户 A / B 各自仓库 worktree 与 Coding Worker</text>
+  </g>
+</svg></whiteboard><p>图 2.1-1　DSH 与 Helios 按用户隔离：控制状态、执行资源与代码证据均归属各自开发单元。</p>
