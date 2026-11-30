@@ -48,9 +48,10 @@ pub enum DiffChangeKind {
 // Unified diff utility functions
 // ==============================
 
-/// Converts a replace diff to a list of unified diff hunks.
-/// Uses a context limit of 3 lines.
-fn create_unified_diff_hunks(old: &str, new: &str) -> Vec<String> {
+/// Converts a replace diff to a list of unified diff hunks (no file header).
+/// Uses a context limit of 3 lines. Callers that emit git-style headers add
+/// the `diff --git` / `---` / `+++` lines themselves.
+pub fn create_unified_diff_hunks(old: &str, new: &str) -> Vec<String> {
     let old = ensure_newline(old);
     let new = ensure_newline(new);
 

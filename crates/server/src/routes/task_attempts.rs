@@ -1,5 +1,6 @@
 pub mod codex_setup;
 pub mod cursor_setup;
+pub mod evidence;
 pub mod gh_cli_setup;
 pub mod images;
 pub mod pr;
@@ -1997,6 +1998,7 @@ pub fn router(deployment: &DeploymentImpl) -> Router<DeploymentImpl> {
                 .route("/run-cleanup-script", post(run_cleanup_script))
                 .route("/run-archive-script", post(run_archive_script))
                 .route("/branch-status", get(get_task_attempt_branch_status))
+                .route("/evidence", get(evidence::get_workspace_evidence))
                 .route("/diff/ws", get(stream_task_attempt_diff_ws))
                 .route("/merge", post(merge_task_attempt))
                 .route("/push", post(push_task_attempt_branch))

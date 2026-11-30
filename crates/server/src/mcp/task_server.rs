@@ -29,7 +29,8 @@ use uuid::Uuid;
 use crate::routes::{
     containers::ContainerQuery,
     task_attempts::{
-        CreateTaskAttemptBody, WorkspaceRepoInput, workspace_summary::WorkspaceSummaryRequest,
+        CreateTaskAttemptBody, WorkspaceRepoInput, evidence::WorkspaceEvidence,
+        workspace_summary::WorkspaceSummaryRequest,
     },
 };
 
@@ -583,6 +584,16 @@ pub struct CreateTaskAndStartResponse {
 pub struct GetTaskStatusRequest {
     #[schemars(description = "The ID of the task to get the status for")]
     pub task_id: Uuid,
+}
+
+#[derive(Debug, Deserialize, schemars::JsonSchema)]
+pub struct GetExecutionEvidenceRequest {
+    #[schemars(description = "The ID of the task that owns the workspace. Required: evidence is rejected when it does not match.")]
+    pub task_id: Uuid,
+    #[schemars(description = "The ID of the workspace (task attempt) to collect evidence for.")]
+    pub workspace_id: Uuid,
+    #[schemars(description = "The ID of the execution session to collect evidence for.")]
+    pub session_id: Uuid,
 }
 
 #[derive(Debug, Serialize, schemars::JsonSchema)]
@@ -2274,6 +2285,46 @@ impl TaskServer {
     }
 
     #[tool(
+        description = "Read-only execution evidence for one workspace session: unified diff, changed files and the execution processes (with their exit codes) that produced them. The response is bound to task_id/workspace_id/session_id and is rejected when it does not match. `validations_verified=false` means Helios did not itself run the declared validation commands, so they are NOT passing evidence. A successful call still does not mean the task is complete."
+    )]
+    async fn get_execution_evidence(
+        &self,
+        Parameters(GetExecutionEvidenceRequest {
+            task_id,
+            workspace_id,
+            session_id,
+        }): Parameters<GetExecutionEvidenceRequest>,
+    ) -> Result<CallToolResult, ErrorData> {
+        let url = self.url(&format!(
+            "/api/task-attempts/{workspace_id}/evidence?session_id={session_id}"
+        ));
+        let evidence: WorkspaceEvidence = match self.send_json(self.client.get(&url)).await {
+            Ok(evidence) => evidence,
+            Err(error) => return Ok(error),
+        };
+
+        let expected_task = task_id.to_string();
+        let expected_workspace = workspace_id.to_string();
+        let expected_session = session_id.to_string();
+        if evidence.task_id.as_deref() != Some(expected_task.as_str()) {
+            return Self::err(
+                "Helios evidence is not bound to the requested task.".to_string(),
+                None::<String>,
+            );
+        }
+        if evidence.workspace_id != expected_workspace
+            || evidence.session_id.as_deref() != Some(expected_session.as_str())
+        {
+            return Self::err(
+                "Helios evidence is not bound to the requested workspace/session.".to_string(),
+                None::<String>,
+            );
+        }
+
+        TaskServer::success(&evidence)
+    }
+
+    #[tool(
         description = "List the git branches (local and remote) of a repository. Use it to pick a valid base_branch for start_workspace_session or create_task_and_start."
     )]
     async fn list_branches(
@@ -2399,7 +2450,7 @@ impl TaskServer {
 #[tool_handler]
 impl ServerHandler for TaskServer {
     fn get_info(&self) -> ServerInfo {
-        let mut instruction = "A task and project management server. Always call `list_projects` first and read each project's `description` (and `repos`) to choose the correct `project_id` before creating tasks. TOOLS: 'list_projects', 'get_project', 'create_project', 'update_project', 'list_tasks', 'create_task', 'create_task_and_start', 'get_task', 'get_task_status', 'update_task', 'cancel_task', 'delete_task', 'start_workspace_session', 'list_workspace_sessions', 'stop_workspace_session', 'follow_up_session', 'queue_message', 'list_approvals', 'respond_to_approval', 'list_repos', 'get_repo', 'list_branches', 'list_tags', 'update_setup_script', 'update_cleanup_script', 'update_dev_server_script'. Omit executor on start_workspace_session to use Settings default; omit base_branch to use repo default_target_branch. Prefer cancel_task over delete_task. Prefer create_task_and_start over separate create_task + start_workspace_session calls.".to_string();
+        let mut instruction = "A task and project management server. Always call `list_projects` first and read each project's `description` (and `repos`) to choose the correct `project_id` before creating tasks. TOOLS: 'list_projects', 'get_project', 'create_project', 'update_project', 'list_tasks', 'create_task', 'create_task_and_start', 'get_task', 'get_task_status', 'get_execution_evidence', 'update_task', 'cancel_task', 'delete_task', 'start_workspace_session', 'list_workspace_sessions', 'stop_workspace_session', 'follow_up_session', 'queue_message', 'list_approvals', 'respond_to_approval', 'list_repos', 'get_repo', 'list_branches', 'list_tags', 'update_setup_script', 'update_cleanup_script', 'update_dev_server_script'. Omit executor on start_workspace_session to use Settings default; omit base_branch to use repo default_target_branch. Prefer cancel_task over delete_task. Prefer create_task_and_start over separate create_task + start_workspace_session calls.".to_string();
         if self.context.is_some() {
             let context_instruction = "Use 'get_context' to fetch project/task/workspace metadata for the active Vibe Kanban workspace session when available.";
             instruction = format!("{} {}", context_instruction, instruction);

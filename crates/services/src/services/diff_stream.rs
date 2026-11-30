@@ -138,12 +138,14 @@ fn branch_head_commit(repo_path: &Path, branch: &str) -> Option<String> {
     Some(branch.get().peel_to_commit().ok()?.id().to_string())
 }
 
-/// Computes diff stats for a workspace by comparing against target branches.
-pub async fn compute_diff_stats(
+/// Collects the per-file diffs of every repo in a workspace, using the same
+/// base-commit rules as the live diff stream. `None` means the workspace cannot
+/// be diffed yet (no container and no merge commits).
+pub async fn collect_workspace_diffs(
     pool: &SqlitePool,
     git: &GitService,
     workspace: &Workspace,
-) -> Option<DiffStats> {
+) -> Option<Vec<Diff>> {
     let workspace_repos =
         WorkspaceRepo::find_repos_with_target_branch_for_workspace(pool, workspace.id)
             .await
@@ -156,7 +158,7 @@ pub async fn compute_diff_stats(
         return None;
     }
 
-    let mut stats = DiffStats::default();
+    let mut collected = Vec::new();
 
     for repo_with_branch in workspace_repos {
         let repo = repo_with_branch.repo;
@@ -257,13 +259,28 @@ pub async fn compute_diff_stats(
             }
         };
 
-        for diff in diffs {
-            stats.files_changed += 1;
-            stats.lines_added += diff.additions.unwrap_or(0);
-            stats.lines_removed += diff.deletions.unwrap_or(0);
+        for mut diff in diffs {
+            diff.repo_id = Some(repo.id);
+            collected.push(diff);
         }
     }
 
+    Some(collected)
+}
+
+/// Computes diff stats for a workspace by comparing against target branches.
+pub async fn compute_diff_stats(
+    pool: &SqlitePool,
+    git: &GitService,
+    workspace: &Workspace,
+) -> Option<DiffStats> {
+    let diffs = collect_workspace_diffs(pool, git, workspace).await?;
+    let mut stats = DiffStats::default();
+    for diff in diffs {
+        stats.files_changed += 1;
+        stats.lines_added += diff.additions.unwrap_or(0);
+        stats.lines_removed += diff.deletions.unwrap_or(0);
+    }
     Some(stats)
 }
 
