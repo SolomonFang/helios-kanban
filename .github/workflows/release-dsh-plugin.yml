@@ -108,4 +108,6 @@ jobs:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
           set -euo pipefail
-          npm publish "${{ steps.pack.outputs.package_file }}" --access public --registry https://registry.npmjs.org
+          archive="${GITHUB_WORKSPACE}/${{ steps.pack.outputs.package_file }}"
+          test -f "$archive"
+          npm publish "$archive" --access public --registry https://registry.npmjs.org
