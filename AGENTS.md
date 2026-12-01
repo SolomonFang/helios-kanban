@@ -30,6 +30,7 @@ The product is a local-first web app: a Rust/Axum backend serves a React SPA and
 - `shared/`: Generated TypeScript types (`shared/types.ts`). **Do not edit directly.**
 - `assets/`, `dev_assets_seed/`, `dev_assets/`: Packaged assets (scripts, sounds) and local dev assets (config, dev SQLite DBs, signing key).
 - `npx-cli/`: Files published to the npm CLI package.
+- `dsh-plugin/`: DeepSeek Harness bundle that manages the Helios process and renders Helios in DSH main/sidebar panels.
 - `vendor/`: Vendored/patched crates (`agent-client-protocol*` with a patch for Kimi's `elicitation/create` reverse-RPC; patched via `[patch]` in the root `Cargo.toml`, which also patches tokio-tungstenite/tungstenite to codex's forks).
 - `scripts/`: Dev helpers (`setup-dev-environment.js` for ports/assets, `prepare-db.js` for SQLx offline data, `check-i18n.sh`).
 - `docs/`: Mintlify documentation site (MDX + `docs.json`). See `docs/AGENTS.md` for writing rules (British English, Mintlify components, frontmatter required).
@@ -67,7 +68,7 @@ ts-rs derives TypeScript types from Rust structs/enums annotated with `#[derive(
 
 ## Deployment & Release
 
-- Releases are driven by GitHub Actions (`.github/workflows/`): `release.yml` publishes the npm wrapper plus per-platform binary packages; `publish.yml` builds release binaries; `remote-deploy-*.yml` deploy the remote (cloud) stack.
+- Releases are driven by GitHub Actions (`.github/workflows/`): `release.yml` publishes the npm wrapper plus per-platform binary packages; `release-dsh-plugin.yml` independently publishes the DSH plugin with `dsh-plugin-v*` tags; `publish.yml` publishes main-app `v*` release assets; `remote-deploy-*.yml` deploy the remote (cloud) stack.
 - Release profile is size-optimised (`opt-level = "z"`, fat LTO, single codegen unit, stripped binaries) because binaries ship via npm platform packages.
 
 ## Security & Config Tips

@@ -1,0 +1,111 @@
+name: Release DSH plugin
+
+on:
+  workflow_dispatch:
+    inputs:
+      version_bump:
+        description: "Version bump in dsh-plugin/package.json"
+        required: true
+        default: "patch"
+        type: choice
+        options:
+          - patch
+          - minor
+          - major
+          - skip
+      dry_run:
+        description: "Dry run: test & pack, skip publish + tag"
+        required: false
+        default: false
+        type: boolean
+
+concurrency:
+  group: release-dsh-plugin
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+env:
+  NODE_VERSION: "22"
+  PNPM_VERSION: "10.13.1"
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node
+        uses: ./.github/actions/setup-node
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Check plugin
+        run: pnpm --filter helios-kanban-dsh run check
+
+      - name: Test plugin
+        run: pnpm --filter helios-kanban-dsh test
+
+      - name: Verify npm authentication and runtime dependency
+        if: ${{ !inputs.dry_run }}
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          set -euo pipefail
+          npm whoami
+          npm view helios-kanban version
+
+      - name: Bump version
+        id: bump
+        run: |
+          set -euo pipefail
+          cd dsh-plugin
+          if [ "${{ inputs.version_bump }}" != "skip" ]; then
+            npm version "${{ inputs.version_bump }}" --no-git-tag-version
+          fi
+          version=$(node -p "require('./package.json').version")
+          echo "version=${version}" >> "$GITHUB_OUTPUT"
+          echo "tag=dsh-plugin-v${version}" >> "$GITHUB_OUTPUT"
+
+      - name: Pack plugin
+        id: pack
+        run: |
+          set -euo pipefail
+          cd dsh-plugin
+          pnpm pack
+          echo "package_file=dsh-plugin/helios-kanban-dsh-${{ steps.bump.outputs.version }}.tgz" >> "$GITHUB_OUTPUT"
+
+      - name: Commit and tag
+        if: ${{ inputs.version_bump != 'skip' && !inputs.dry_run }}
+        run: |
+          set -euo pipefail
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git config user.name "github-actions[bot]"
+          git add dsh-plugin/package.json
+          git commit -m "chore(release): ${{ steps.bump.outputs.tag }}"
+          git tag "${{ steps.bump.outputs.tag }}"
+          git push
+          git push --tags
+
+      - name: Create GitHub Release
+        if: ${{ !inputs.dry_run }}
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.bump.outputs.tag }}
+          name: ${{ steps.bump.outputs.tag }}
+          generate_release_notes: true
+          allowUpdates: true
+          fail_on_unmatched_files: true
+          files: ${{ steps.pack.outputs.package_file }}
+
+      - name: Publish plugin to npm
+        if: ${{ !inputs.dry_run }}
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          set -euo pipefail
+          npm publish "${{ steps.pack.outputs.package_file }}" --access public --registry https://registry.npmjs.org
