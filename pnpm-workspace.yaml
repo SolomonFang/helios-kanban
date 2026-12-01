@@ -1,6 +1,7 @@
 packages:
   - frontend
   - remote-frontend
+  - dsh-plugin
 
 onlyBuiltDependencies:
   - '@sentry/cli'

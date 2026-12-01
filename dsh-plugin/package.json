@@ -1,0 +1,41 @@
+{
+  "name": "helios-kanban-dsh",
+  "version": "0.1.0",
+  "description": "Run Helios Kanban inside a DeepSeek Harness sidebar tab",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "lib/runtime.js",
+    "cordis.patch.yml"
+  ],
+  "scripts": {
+    "check": "node --check index.js && node --check client.js && node --check lib/runtime.js",
+    "test": "node --test test/*.test.js",
+    "prepack": "pnpm run check && pnpm test"
+  },
+  "dependencies": {
+    "helios-kanban": "0.1.52"
+  },
+  "engines": {
+    "node": ">=18",
+    "dsh": ">=0.2.0-rc.0 <0.3.0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-sidebar-right"
+      ]
+    }
+  },
+  "license": "MIT"
+}

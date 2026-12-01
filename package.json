@@ -12,9 +12,12 @@
   "scripts": {
     "lint": "pnpm run frontend:lint && pnpm run backend:lint",
     "format": "cargo fmt --all && cd frontend && pnpm run format",
-    "check": "pnpm run frontend:check && pnpm run backend:check",
+    "check": "pnpm run frontend:check && pnpm run backend:check && pnpm run dsh-plugin:check",
     "dev": "export FRONTEND_PORT=$(node scripts/setup-dev-environment.js frontend) && export BACKEND_PORT=$(node scripts/setup-dev-environment.js backend) && export VK_ALLOWED_ORIGINS=\"http://localhost:${FRONTEND_PORT}\" && export VITE_VK_SHARED_API_BASE=${VK_SHARED_API_BASE:-} && concurrently \"pnpm run backend:dev:watch\" \"pnpm run frontend:dev\"",
     "test:npm": "./test-npm-package.sh",
+    "dsh-plugin:check": "pnpm --filter helios-kanban-dsh run check",
+    "dsh-plugin:test": "pnpm --filter helios-kanban-dsh test",
+    "dsh-plugin:pack": "pnpm --filter helios-kanban-dsh pack",
     "frontend:lint": "cd frontend && pnpm run lint",
     "frontend:dev": "cd frontend && pnpm run dev -- --port ${FRONTEND_PORT:-3000}",
     "frontend:check": "cd frontend && pnpm run check",

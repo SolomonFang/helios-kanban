@@ -15,6 +15,12 @@ importers:
         specifier: ^6.3.5
         version: 6.3.5(@types/node@24.10.1)(jiti@1.21.7)(yaml@2.8.0)
 
+  dsh-plugin:
+    dependencies:
+      helios-kanban:
+        specifier: 0.1.52
+        version: 0.1.52
+
   frontend:
     dependencies:
       '@codemirror/lang-json':
@@ -2087,6 +2093,10 @@ packages:
     engines: {node: '>=0.4.0'}
     hasBin: true
 
+  adm-zip@0.5.18:
+    resolution: {integrity: sha512-ufJnssQGbxzLNS1Ho9bCtX4rQKCCvoVuDLHoJyc3F9dOGDB4BkWs2Ci0kv53lqocAEQ/Cbi+I2XCsNYGqVYqng==}
+    engines: {node: '>=12.0'}
+
   ajv-formats@2.1.1:
     resolution: {integrity: sha512-Wx0Kx52hxE7C18hkMEggYlEifqWZtYaRgouJor+WMdPnQyEK13vgEWyVNup7SoeeoLMsr4kf5h6dOW11I15MUA==}
     peerDependencies:
@@ -2649,6 +2659,35 @@ packages:
 
   hast-util-whitespace@3.0.0:
     resolution: {integrity: sha512-88JUN06ipLwsnv+dVn+OIYOvAuvBMy/Qoi6O7mQHxdPXpjy+Cd6xRkWwux7DKO+4sYILtLBRIKgsdpS2gQc7qw==}
+
+  helios-kanban-linux-arm64@0.1.52:
+    resolution: {integrity: sha512-bd73yGI/cdH5iaLV9rd+gHYEY5BvTXFjxDyeXl1Z7F6FrfoMtjaEyHtREzlNNRqeyoupy22fEl2/LAXzh+Hi1A==}
+    cpu: [arm64]
+    os: [linux]
+
+  helios-kanban-linux-x64@0.1.52:
+    resolution: {integrity: sha512-ED9CPOYU/TfZoIFVP603tOGxHApqJ6We2+l20lExnsWl+/cRSNxc7WBPIohZFeE51A0VVkHJxK3L95Gs6bOs+g==}
+    cpu: [x64]
+    os: [linux]
+
+  helios-kanban-macos-arm64@0.1.52:
+    resolution: {integrity: sha512-zWea31w5VoRSNNhhak7E2cqnxFoVyhYxAxkZKy54WfnSX+u56qARXQQz7K8Sh3U5LtCGfS+L9/MEyZ6a3MOvLw==}
+    cpu: [arm64]
+    os: [darwin]
+
+  helios-kanban-macos-x64@0.1.52:
+    resolution: {integrity: sha512-QJqhbS9hhh5UN2pi32wLOSiRO9djD2cjVQaAm7nyWIIFCkivIc+RA0xIzULhfwBkJHaYFfoqVag88P/JvnZqig==}
+    cpu: [x64]
+    os: [darwin]
+
+  helios-kanban-windows-x64@0.1.52:
+    resolution: {integrity: sha512-umMPYibfX8JTULzKy7ZrX0Jkx4n9nqNA7Q6/0bVnx28H8vygj45tq2zmaoCWGdCs7a1rcwceTDvIXPtDBlV9uA==}
+    cpu: [x64]
+    os: [win32]
+
+  helios-kanban@0.1.52:
+    resolution: {integrity: sha512-JCowIPYZOAsKkB93be3hiyO90A6JVDJg64MTvmYoWI1WmwEXw9zPv8aEJS4OCnG36bA2LinU2aZrf0YuanODmQ==}
+    hasBin: true
 
   highlight.js@11.11.1:
     resolution: {integrity: sha512-Xwwo44whKBVCYoliBQwaPvtd/2tYFkRQtXDWj1nackaV2JPXx3L0+Jvd8/qCJ2p+ML0/XVkJ2q+Mr+UVdpJK5w==}
@@ -5570,6 +5609,8 @@ snapshots:
 
   acorn@8.15.0: {}
 
+  adm-zip@0.5.18: {}
+
   ajv-formats@2.1.1(ajv@8.17.1):
     optionalDependencies:
       ajv: 8.17.1
@@ -6192,6 +6233,31 @@ snapshots:
   hast-util-whitespace@3.0.0:
     dependencies:
       '@types/hast': 3.0.4
+
+  helios-kanban-linux-arm64@0.1.52:
+    optional: true
+
+  helios-kanban-linux-x64@0.1.52:
+    optional: true
+
+  helios-kanban-macos-arm64@0.1.52:
+    optional: true
+
+  helios-kanban-macos-x64@0.1.52:
+    optional: true
+
+  helios-kanban-windows-x64@0.1.52:
+    optional: true
+
+  helios-kanban@0.1.52:
+    dependencies:
+      adm-zip: 0.5.18
+    optionalDependencies:
+      helios-kanban-linux-arm64: 0.1.52
+      helios-kanban-linux-x64: 0.1.52
+      helios-kanban-macos-arm64: 0.1.52
+      helios-kanban-macos-x64: 0.1.52
+      helios-kanban-windows-x64: 0.1.52
 
   highlight.js@11.11.1: {}
 

@@ -109,16 +109,21 @@ async fn main() -> Result<(), VibeKanbanError> {
         if let Err(e) = write_port_file(actual_port).await {
             tracing::warn!("Failed to write port file: {}", e);
         }
-        tracing::info!("Opening browser...");
-        tokio::spawn(async move {
-            if let Err(e) = open_browser(&format!("http://127.0.0.1:{actual_port}")).await {
-                tracing::warn!(
-                    "Failed to open browser automatically: {}. Please open http://127.0.0.1:{} manually.",
-                    e,
-                    actual_port
-                );
-            }
-        });
+        let should_open_browser = std::env::var("VK_OPEN_BROWSER")
+            .map(|value| !matches!(value.to_ascii_lowercase().as_str(), "0" | "false" | "no"))
+            .unwrap_or(true);
+        if should_open_browser {
+            tracing::info!("Opening browser...");
+            tokio::spawn(async move {
+                if let Err(e) = open_browser(&format!("http://127.0.0.1:{actual_port}")).await {
+                    tracing::warn!(
+                        "Failed to open browser automatically: {}. Please open http://127.0.0.1:{} manually.",
+                        e,
+                        actual_port
+                    );
+                }
+            });
+        }
     }
 
     axum::serve(listener, app_router)

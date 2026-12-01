@@ -209,11 +209,16 @@ async function main() {
           : "";
     console.log(`Starting vibe-kanban v${CLI_VERSION}${modeLabel}...`);
     await extractAndRun("vibe-kanban", (bin) => {
-      if (platform === "win32") {
-        execSync(`"${bin}"`, { stdio: "inherit" });
-      } else {
-        execSync(`"${bin}"`, { stdio: "inherit" });
-      }
+      const proc = spawn(bin, [], { stdio: "inherit" });
+      proc.on("exit", (c) => process.exit(c || 0));
+      proc.on("error", (e) => {
+        console.error("Server error:", e.message);
+        process.exit(1);
+      });
+      process.on("SIGINT", () => {
+        proc.kill("SIGINT");
+      });
+      process.on("SIGTERM", () => proc.kill("SIGTERM"));
     });
   }
 }
