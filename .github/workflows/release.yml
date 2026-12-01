@@ -116,7 +116,7 @@ jobs:
           if-no-files-found: error
           retention-days: 1
 
-  # Linux-only matrix. macOS Intel + Apple Silicon are built in one macos-14 job
+  # Linux-only matrix. macOS Intel + Apple Silicon are built in one macos-15 job
   # so we avoid macos-13 (Intel-hosted) runner queues which often sit "Waiting...".
   build-backend-linux:
     needs: [bump-version, build-frontend]
@@ -203,7 +203,7 @@ jobs:
 
   build-backend-macos:
     needs: [bump-version, build-frontend]
-    runs-on: macos-14
+    runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
         with:
