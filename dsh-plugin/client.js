@@ -81,7 +81,27 @@ window.__ModuleLoader__.load({
       return React.createElement(Message, null, 'Starting Helios Kanban…')
     }
 
+    function PanelIcon({ size }) {
+      return React.createElement(
+        'svg',
+        { width: size, height: size, viewBox: '0 0 16 16', fill: 'none', 'aria-hidden': true },
+        React.createElement('rect', { x: 1.5, y: 2, width: 3, height: 12, rx: 1, fill: 'currentColor', opacity: 0.45 }),
+        React.createElement('rect', { x: 6.5, y: 2, width: 3, height: 8, rx: 1, fill: 'currentColor', opacity: 0.7 }),
+        React.createElement('rect', { x: 11.5, y: 2, width: 3, height: 10, rx: 1, fill: 'currentColor' }),
+      )
+    }
+
     function apply(ctx) {
+      ctx.effect(() => ctx.slots.inject('main', () => ctx.slots.register({
+        name: 'main',
+        key: id,
+      }, HeliosBody)), 'helios-kanban.main')
+      ctx.effect(() => ctx.slots.inject('sidebar.panellist', () => ctx.slots.register({
+        name: 'sidebar.panellist',
+        id,
+        order: 20,
+        label: () => 'Helios Kanban',
+      }, PanelIcon)), 'helios-kanban.navigation')
       ctx.effect(() => ctx.sidebarRightTabs.register({
         id,
         kind: 'helios-kanban',
@@ -100,7 +120,7 @@ window.__ModuleLoader__.load({
       }, HeliosBody)), 'helios-kanban.body')
     }
 
-    const inject = ['slots', 'sidebarRightTabs']
+    const inject = ['slots', 'layout', 'sidebarRightTabs']
     exports.apply = apply
     exports.inject = inject
     return module.exports

@@ -1,7 +1,7 @@
 {
   "name": "helios-kanban-dsh",
   "version": "0.1.0",
-  "description": "Run Helios Kanban inside a DeepSeek Harness sidebar tab",
+  "description": "Run Helios Kanban inside DeepSeek Harness",
   "type": "module",
   "main": "index.js",
   "exports": {
@@ -20,7 +20,7 @@
     "prepack": "pnpm run check && pnpm test"
   },
   "dependencies": {
-    "helios-kanban": "0.1.52"
+    "helios-kanban": "^0.1.52"
   },
   "engines": {
     "node": ">=18",
@@ -33,6 +33,8 @@
     "client": {
       "platform": "web",
       "inject": [
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-sidebar",
         "@deepseek-ai/dsh-client-ui-sidebar-right"
       ]
     }
